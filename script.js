@@ -39,13 +39,23 @@ const removeFirstOccurrences = (str, subStr) => {
 }
 
 //Задание 6
-
 const getRectangleString = (width, height) => {
-    let result = '';
-    for (let i = 0; i < height; i++) {
-        result += '*'.repeat(width) + '\n';
+    const lines = [];
+    
+    lines.push('*'.repeat(width));
+    
+
+    if (height > 2) {
+        for (let i = 0; i < height - 2; i++) {
+            lines.push('*' + ' '.repeat(Math.max(0, width - 2)) + '*');
+        }
     }
-    return result.trim();
+    
+    if (height > 1) {
+        lines.push('*'.repeat(width));
+    }
+    
+    return lines.join('\n') + '\n';
 }
 
 
